@@ -18,7 +18,7 @@ const navbar = (
         <b>KiviBot</b> <span style={{ opacity: "60%" }}>Just Run Bot</span>
       </div>
     }
-    projectLink="https://github.com/dogyyds/kivibot-doc"
+    projectLink="https://github.com/dogxii/kivibot-doc"
     chatLink="https://dogxi.me"
     chatIcon={<DogIcon />}
   />
@@ -45,7 +45,7 @@ export default async function RootLayout({ children }) {
           navbar={navbar}
           sidebar={{ defaultMenuCollapseLevel: 1 }}
           pageMap={await getPageMap()}
-          docsRepositoryBase="https://github.com/dogyyds/kivibot-doc/tree/main"
+          docsRepositoryBase="https://github.com/dogxii/kivibot-doc/tree/main"
           footer={footer}
           // ... Your additional layout options
         >
