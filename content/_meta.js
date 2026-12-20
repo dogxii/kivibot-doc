@@ -2,6 +2,7 @@ export default {
   index: {
     type: "page",
     display: "hidden",
+    theme: { navbar: false, footer: false },
   },
   docs: {
     type: "page",

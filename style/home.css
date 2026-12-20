@@ -1,0 +1,952 @@
+.kivi-home {
+  --paper: #fff;
+  --ground: #f3f7fd;
+  --ink: #122d59;
+  --deep: #081f4b;
+  --muted: #486189;
+  --action: #1852da;
+  --mark: #2268f1;
+  --upper: #d8edff;
+  --lower: #f2faff;
+  --far: #e3f2ff;
+  --ghost: #c4e4ff;
+  --trace: #79b4fe;
+  --cloud: #fff;
+  --shade: rgb(29 70 148/0.14);
+  --chip: rgba(255, 255, 255, 0.64);
+  --line: #d6e7fa;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+html.dark .kivi-home {
+  --paper: #0d1930;
+  --ground: #182b4b;
+  --ink: #edf3ff;
+  --deep: #fff;
+  --muted: #b1c5eb;
+  --action: #86b6ff;
+  --mark: #7fb3ff;
+  --upper: #0c193c;
+  --lower: #304f92;
+  --far: #1b315d;
+  --ghost: #26467c;
+  --trace: #6997df;
+  --cloud: #587cc9;
+  --shade: rgb(0 6 18/0.25);
+  --chip: #ffffff14;
+  --line: #2c4063;
+  color-scheme: dark;
+}
+.kivi-home * {
+  box-sizing: border-box;
+}
+.kivi-home,
+.kivi-home button,
+.kivi-home input {
+  font-family:
+    "Avenir Next",
+    Avenir,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.kivi-home,
+.kivi-home h1,
+.kivi-home h2,
+.kivi-home p,
+.kivi-home pre {
+  margin: 0;
+}
+.kivi-home {
+  background: var(--paper);
+}
+.kivi-home button,
+.kivi-home input {
+  border: 0;
+  background: none;
+  font: inherit;
+}
+.kivi-home button,
+.kivi-home a {
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.kivi-home button {
+  padding: 0;
+}
+.kivi-home button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.kivi-home a {
+  text-decoration: none;
+}
+.kivi-home :focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 4px;
+}
+.kivi-home code,
+.kivi-home kbd {
+  font-family: var(--mono);
+}
+.kivi-home kbd {
+  font-size: 12px;
+}
+.kivi-home #marks {
+  position: absolute;
+  pointer-events: none;
+}
+.kivi-home .i {
+  display: block;
+  width: 1.2em;
+  height: 1.2em;
+  overflow: visible;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kivi-home .wrap {
+  width: min(1192px, 87vw);
+  margin-inline: auto;
+}
+.kivi-home .sky {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(167deg, var(--upper) 0%, var(--lower) 74%);
+  overflow: clip;
+}
+.kivi-home .sky::before {
+  content: "";
+  position: absolute;
+  width: 45vw;
+  aspect-ratio: 1;
+  left: -12%;
+  top: 6%;
+  background: radial-gradient(circle, var(--paper), transparent 68%);
+  opacity: 0.45;
+  z-index: -2;
+}
+.kivi-home header,
+.kivi-home .tools,
+.kivi-home nav,
+.kivi-home .brand,
+.kivi-home button,
+.kivi-home .cta,
+.kivi-home .systems a,
+.kivi-home .actions,
+.kivi-home .exampleHead,
+.kivi-home .searchbar,
+.kivi-home footer {
+  display: flex;
+  align-items: center;
+}
+.kivi-home header {
+  padding-top: clamp(16px, 2.6vh, 36px);
+  gap: clamp(40px, 6vw, 101px);
+}
+.kivi-home .brand {
+  gap: 9px;
+  font-size: 23px;
+  letter-spacing: -0.65px;
+  font-weight: 700;
+}
+.kivi-home .brand img {
+  width: 34px;
+  height: auto;
+}
+.kivi-home .primary {
+  gap: clamp(30px, 3vw, 46px);
+  font-weight: 580;
+  font-size: 15px;
+}
+.kivi-home .primary a,
+.kivi-home .tools > a,
+.kivi-home .tools button,
+.kivi-home footer nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.kivi-home .tools {
+  gap: 7px;
+  margin-left: auto;
+  font-size: 18px;
+}
+.kivi-home .tools button,
+.kivi-home .tools a {
+  min-width: 42px;
+  justify-content: center;
+}
+.kivi-home .i.git {
+  font-size: 20px;
+}
+.kivi-home .tools #more {
+  display: none;
+}
+.kivi-home #lookup {
+  min-height: 39px;
+  gap: 10px;
+  color: var(--muted);
+  background: var(--chip);
+  border-radius: 15px;
+  margin-right: 12px;
+  padding: 0 15px;
+  font-size: 14px;
+}
+.kivi-home #lookup kbd {
+  margin-left: 24px;
+}
+.kivi-home .hero {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  padding: clamp(36px, 6.9vh, 86px) 0 clamp(34px, 6.8vh, 92px);
+}
+.kivi-home .words {
+  padding: 0 0 1.8vw 2.2vw;
+  position: relative;
+  z-index: 1;
+}
+.kivi-home .words h1 {
+  color: var(--deep);
+  font-size: clamp(82px, 8.4vw, 133px);
+  letter-spacing: -0.039em;
+  font-weight: 700;
+  line-height: 1.12;
+  margin-left: -0.046em;
+}
+.kivi-home .words h1 span {
+  color: var(--mark);
+}
+.kivi-home .words h2 {
+  font-size: clamp(20px, 1.79vw, 27px);
+  letter-spacing: -0.042em;
+  font-weight: 700;
+  margin-top: 16px;
+  line-height: 1.44;
+}
+.kivi-home .words p,
+.kivi-home .plugin p {
+  color: var(--muted);
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.8;
+  letter-spacing: 0.008em;
+  margin-top: 8px;
+}
+.kivi-home .actions {
+  gap: 21px;
+  margin-top: clamp(27px, 3vw, 42px);
+}
+.kivi-home .cta {
+  font-size: 16px;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 23px 0 26px;
+  gap: 16px;
+  letter-spacing: 0.01em;
+  background: #205fe6;
+  color: white;
+  box-shadow:
+    0 6px 16px rgb(41 107 220/0.16),
+    inset 0 -3px 0 rgb(13 47 150/0.23);
+  font-weight: 650;
+  border-radius: 16px;
+}
+.kivi-home .cta svg {
+  transition: transform 0.2s ease;
+}
+.kivi-home .copy {
+  gap: 18px;
+  min-height: 48px;
+  justify-content: center;
+}
+.kivi-home .command {
+  color: var(--ink);
+  background: var(--chip);
+  border-radius: 15px;
+  min-height: 54px;
+  font-size: 15px;
+  font-weight: 500;
+  padding-inline: 20px;
+}
+.kivi-home .command code::before {
+  content: "$";
+  color: var(--action);
+  margin-right: 0.65em;
+  font-weight: 700;
+}
+.kivi-home .command .i {
+  color: var(--muted);
+}
+.kivi-home .art {
+  width: 109%;
+  margin-left: -4.3%;
+  display: block;
+  position: relative;
+  outline-offset: -2px;
+  border-radius: 42%;
+}
+.kivi-home .flight {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask: url(/home/airspace.png) center/100% 100% no-repeat;
+  mask: url(/home/airspace.png) center/100% 100% no-repeat;
+}
+.kivi-home .art::before {
+  content: "";
+  position: absolute;
+  inset: -6% -3% 0;
+  border-radius: 50%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 52% 52%,
+    rgb(255 255 255/0.69),
+    transparent 69%
+  );
+}
+html.dark .kivi-home .art::before {
+  background: radial-gradient(
+    ellipse at 52% 52%,
+    rgb(97 156 255/0.37),
+    transparent 66%
+  );
+}
+html.dark .kivi-home .flight {
+  filter: brightness(0.94) saturate(0.98);
+}
+.kivi-home .horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 65px;
+  height: clamp(168px, 16vw, 315px);
+  z-index: -1;
+  color: var(--cloud);
+  pointer-events: none;
+}
+.kivi-home .horizon svg {
+  display: block;
+  height: 101%;
+  width: 100%;
+}
+.kivi-home .systems {
+  justify-content: center;
+  gap: clamp(46px, 7.5vw, 124px);
+  padding: 0 0 44px;
+  background: var(--paper);
+  box-shadow: 0 0 0 120vmax var(--paper);
+  clip-path: inset(0 -120vmax);
+}
+.kivi-home .systems a {
+  gap: 14px;
+  font-weight: 650;
+  font-size: clamp(16px, 1.36vw, 20px);
+  min-height: 48px;
+  letter-spacing: -0.035em;
+}
+.kivi-home .systems .system {
+  width: 30px;
+  height: 30px;
+  color: var(--ink);
+}
+.kivi-home .arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  opacity: 0.72;
+  margin-left: -3px;
+  transition: transform 0.18s ease;
+}
+.kivi-home .echo {
+  display: grid;
+  grid-template-columns: 1.03fr 0.97fr;
+  gap: 10%;
+  padding: clamp(62px, 8vw, 130px) 3.5% 95px;
+  align-items: end;
+  scroll-margin-top: 5vh;
+}
+.kivi-home .plugin {
+  min-width: 0;
+}
+.kivi-home .plugin h2 {
+  font-size: clamp(27px, 2.2vw, 36px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+.kivi-home .example {
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #102448;
+  color: #ebf5ff;
+  box-shadow: 0 10px 30px -14px var(--shade);
+}
+.kivi-home .exampleHead {
+  height: 48px;
+  padding-left: 24px;
+  justify-content: space-between;
+  font: 14px var(--mono);
+  color: #bdd2ff;
+}
+.kivi-home .exampleHead .copy {
+  width: 50px;
+}
+.kivi-home .example code {
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.66;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kivi-home .example b {
+  color: #7ad2ff;
+  font-weight: 500;
+}
+.kivi-home .example code span {
+  color: #ffd257;
+}
+.kivi-home pre {
+  padding: 7px 24px 24px;
+}
+.kivi-home .try {
+  min-width: 0;
+  padding-bottom: 10px;
+}
+.kivi-home .thread {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px 10px;
+  max-height: 300px;
+  overflow: auto;
+  border-radius: 15px;
+}
+.kivi-home .msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+}
+.kivi-home .msg img {
+  flex: 0 0 36px;
+  width: 36px;
+  height: auto;
+}
+.kivi-home .msg span {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 84%;
+  padding: 10px 17px;
+  border-radius: 17px 17px 17px 3px;
+  background: var(--ground);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kivi-home .msg.mine {
+  justify-content: flex-end;
+}
+.kivi-home .mine span {
+  background: #225ee3;
+  color: white;
+  border-radius: 17px 17px 3px 17px;
+}
+.kivi-home form {
+  display: flex;
+  margin-top: 28px;
+  gap: 12px;
+  padding: 7px;
+  border-radius: 19px;
+  background: var(--ground);
+}
+.kivi-home form:focus-within {
+  outline: 2px solid var(--mark);
+}
+.kivi-home input {
+  min-width: 1px;
+  flex: 1;
+  font-size: 16px;
+  padding: 12px 0 12px 11px;
+}
+.kivi-home input:focus-visible {
+  outline: none;
+}
+.kivi-home input::placeholder {
+  color: var(--muted);
+}
+.kivi-home form button {
+  background: #205fe6;
+  color: white;
+  border-radius: 14px;
+  justify-content: center;
+  width: 45px;
+}
+.kivi-home .hint {
+  display: block;
+  font-size: 13px;
+  margin: 12px 2px 0;
+  color: var(--muted);
+}
+.kivi-home footer {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+  padding-bottom: clamp(28px, 4vw, 58px);
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.kivi-home footer nav {
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.kivi-home footer .i {
+  margin-left: 4px;
+  font-size: 11px;
+}
+body:has(.kivi-home dialog[open]) {
+  overflow: hidden;
+}
+.kivi-home dialog {
+  padding: 0 18px 18px;
+  position: fixed;
+  inset: 14vh 0 auto;
+  z-index: 5;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 0;
+  border-radius: 22px;
+  color: var(--ink);
+  box-shadow: 0 20px 85px -16px #04173955;
+  width: min(540px, 93vw);
+  max-height: 82dvh;
+}
+.kivi-home dialog::backdrop {
+  background: rgb(6 28 65/0.45);
+}
+.kivi-home .searchbar {
+  padding: 5px 2px;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+}
+.kivi-home .searchbar input {
+  padding-block: 18px;
+}
+.kivi-home #dismiss {
+  width: 42px;
+  min-height: 44px;
+  justify-content: center;
+}
+.kivi-home #results {
+  display: grid;
+  gap: 2px;
+}
+.kivi-home #results a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+.kivi-home #results a:is(:focus-visible, :hover, .chosen) {
+  background: var(--ground);
+  color: var(--action);
+}
+.kivi-home #results a span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.kivi-home #zero {
+  padding: 34px 0;
+  text-align: center;
+  color: var(--muted);
+}
+.kivi-home .feedback {
+  position: fixed;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 4px 16px var(--shade);
+  max-width: 85vw;
+  text-align: center;
+  z-index: 4;
+}
+.kivi-home .feedback:not(:empty) {
+  padding: 12px 20px;
+}
+@media (hover: hover) {
+  .kivi-home .tools :is(button, a):hover,
+  .kivi-home .primary a:hover,
+  .kivi-home footer a:hover,
+  .kivi-home .systems a:hover,
+  .kivi-home .systems a:hover .system,
+  .kivi-home #lookup:hover,
+  .kivi-home .command:hover {
+    color: var(--action);
+  }
+  .kivi-home .cta:hover {
+    background: #1655d4;
+  }
+  .kivi-home .cta:hover svg {
+    transform: translateX(3px);
+  }
+  .kivi-home .systems a:hover .arrow {
+    transform: translate(2px, -2px);
+    color: var(--action);
+    opacity: 1;
+  }
+  .kivi-home .exampleHead button:hover {
+    color: white;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kivi-home .flight {
+    transition: transform 0.47s cubic-bezier(0.16, 0.86, 0.3, 1);
+  }
+  .kivi-home .art:is(:hover, :focus-visible) .flight {
+    transform: translate(-1%, -2.1%) rotate(-1.15deg);
+  }
+  .kivi-home .msg {
+    animation: kivi-pop 0.22s ease-out both;
+  }
+}
+@keyframes kivi-pop {
+  from {
+    transform: translateY(7px);
+    opacity: 0.25;
+  }
+}
+@media (max-width: 1060px) {
+  .kivi-home .wrap {
+    width: 89vw;
+  }
+  .kivi-home .words {
+    padding-left: 0.3vw;
+  }
+  .kivi-home .actions {
+    gap: 12px;
+  }
+  .kivi-home .command,
+  .kivi-home .cta {
+    padding-inline: 17px;
+    min-height: 50px;
+    font-size: 15px;
+    gap: 12px;
+  }
+  .kivi-home .hero {
+    grid-template-columns: 1fr 1.07fr;
+  }
+  .kivi-home .art {
+    width: 108%;
+    margin-left: -3%;
+  }
+  .kivi-home .echo {
+    gap: 7%;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 820px) {
+  .kivi-home .primary {
+    display: none;
+  }
+  .kivi-home .tools #more {
+    display: inline-flex;
+  }
+  .kivi-home .hero {
+    padding-top: 58px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .kivi-home .words h1 {
+    font-size: clamp(64px, 9vw, 80px);
+  }
+  .kivi-home .words h2 {
+    font-size: 18px;
+  }
+  .kivi-home .words p {
+    font-size: 14px;
+  }
+  .kivi-home .actions {
+    gap: 8px;
+  }
+  .kivi-home .command,
+  .kivi-home .cta {
+    padding-inline: 13px;
+    font-size: 14px;
+    gap: 9px;
+    min-height: 46px;
+    border-radius: 13px;
+  }
+  .kivi-home .systems {
+    gap: 5.9vw;
+  }
+  .kivi-home .systems a {
+    font-size: 16px;
+    gap: 9px;
+  }
+  .kivi-home .systems .system {
+    width: 26px;
+    height: 26px;
+  }
+  .kivi-home .horizon {
+    bottom: 57px;
+  }
+  .kivi-home .echo {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    max-width: 540px;
+    padding-bottom: 64px;
+  }
+  .kivi-home .try {
+    padding-bottom: 0;
+  }
+  .kivi-home footer.wrap {
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 20px;
+  }
+}
+@media (max-width: 720px) {
+  .kivi-home .wrap {
+    width: min(91vw, 584px);
+  }
+  .kivi-home header {
+    gap: 10px;
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+  .kivi-home .brand {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .kivi-home .brand img {
+    width: 30px;
+  }
+  .kivi-home .tools {
+    gap: 2px;
+    font-size: 16px;
+  }
+  .kivi-home .tools #lookup {
+    min-height: 44px;
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-size: 16px;
+    color: inherit;
+  }
+  .kivi-home .tools kbd {
+    display: none;
+  }
+  .kivi-home .tools #lookup span {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+  }
+  .kivi-home .i.git {
+    font-size: 18px;
+  }
+  .kivi-home .tools button,
+  .kivi-home .tools a {
+    min-width: 39px;
+  }
+  .kivi-home .hero {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(33px, 6svh, 65px) 0 18px;
+  }
+  .kivi-home .words {
+    padding: 0;
+    text-align: center;
+  }
+  .kivi-home .words h1 {
+    font-size: clamp(64px, 18vw, 89px);
+    line-height: 1;
+  }
+  .kivi-home .words h2 {
+    font-size: clamp(17px, 4.86vw, 21px);
+    margin-top: 18px;
+    letter-spacing: -0.035em;
+  }
+  .kivi-home .words p {
+    font-size: clamp(13px, 3.51vw, 16px);
+    margin-top: 4px;
+  }
+  .kivi-home .actions {
+    justify-content: center;
+    margin-top: 24px;
+    gap: 12px;
+  }
+  .kivi-home .cta,
+  .kivi-home .command {
+    min-height: 46px;
+    padding-inline: 15px;
+  }
+  .kivi-home .art {
+    width: min(94vw, 430px);
+    margin: clamp(14px, 3.2vh, 30px) auto 0;
+    align-self: center;
+    max-width: 102%;
+  }
+  .kivi-home .horizon {
+    height: 162px;
+    bottom: 60px;
+    width: 163%;
+    left: -33%;
+  }
+  .kivi-home .systems {
+    justify-content: space-between;
+    padding: 8px 6px 28px;
+    gap: 6px;
+  }
+  .kivi-home .systems a {
+    min-width: 55px;
+    gap: 10px;
+    flex-direction: column;
+    justify-content: flex-end;
+    letter-spacing: -0.02em;
+    font-size: 14px;
+  }
+  .kivi-home .systems .system {
+    width: 25px;
+    height: 26px;
+  }
+  .kivi-home .systems .arrow {
+    display: none;
+  }
+  .kivi-home .echo {
+    max-width: 490px;
+    gap: 10px;
+    padding-top: 58px;
+  }
+  .kivi-home .exampleHead {
+    padding-left: 18px;
+  }
+  .kivi-home pre {
+    padding: 4px 18px 20px;
+  }
+  .kivi-home .example code {
+    font-size: clamp(11px, 3.4vw, 14px);
+  }
+  .kivi-home .msg span {
+    font-size: 16px;
+  }
+  .kivi-home form {
+    margin-top: 12px;
+  }
+  .kivi-home footer nav {
+    gap: 0 17px;
+    justify-content: center;
+  }
+  .kivi-home footer {
+    font-size: 13px;
+  }
+}
+@media (max-width: 359px) {
+  .kivi-home .tools a {
+    display: none;
+  }
+  .kivi-home .actions {
+    gap: 7px;
+  }
+  .kivi-home .command,
+  .kivi-home .cta {
+    font-size: 13px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .kivi-home .systems {
+    padding-inline: 2px;
+  }
+  .kivi-home .systems a {
+    font-size: 13px;
+    min-width: 48px;
+  }
+  .kivi-home .hero {
+    padding-top: 32px;
+  }
+  .kivi-home .example code {
+    font-size: 11px;
+  }
+}
+@media (max-height: 510px) {
+  .kivi-home dialog {
+    top: 6vh;
+    max-height: 87dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kivi-home {
+    scroll-behavior: auto;
+  }
+  .kivi-home *,
+  .kivi-home *::before,
+  .kivi-home *::after {
+    transition: none !important;
+  }
+}
+.kivi-home [hidden],
+.kivi-home #results a[hidden] {
+  display: none;
+}
+.kivi-home #results a {
+  scroll-margin-top: 76px;
+}
+
+.kivi-home {
+  line-height: normal;
+  min-height: 100svh;
+}
+.kivi-home #more {
+  order: 3;
+}
+.kivi-home dialog {
+  overflow: auto;
+}
+.kivi-home :where(.i, .system) {
+  flex-shrink: 0;
+}
+.kivi-home .systems a {
+  display: flex;
+  align-items: center;
+}
+.kivi-home .searchbar:focus-within {
+  box-shadow: inset 0 -2px var(--mark);
+}
+.kivi-home #results a {
+  scroll-margin-top: 70px;
+}
+.kivi-home h2,
+.kivi-home .words h1 {
+  text-wrap: balance;
+}
+.kivi-home input {
+  outline-offset: 0;
+}
+.kivi-home :where(code, pre, kbd) {
+  font-variant-ligatures: none;
+}
+.kivi-home .msg span {
+  white-space: pre-wrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.kivi-home) {
+    scroll-behavior: smooth;
+  }
+}
